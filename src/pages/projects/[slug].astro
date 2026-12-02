@@ -91,7 +91,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
           {prev && (
             <a href={`/projects/${prev.id}/`} class="group inline-block">
               <span class="block text-sm text-gray-400 mb-1">← 上一個作品</span>
-              <span class="font-semibold transition-colors group-hover:text-gray-500">{prev.title}</span>
+              <span class="font-semibold transition-colors group-hover:text-brand group-hover:underline underline-offset-4 decoration-brand">{prev.title}</span>
             </a>
           )}
         </div>
@@ -99,7 +99,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
           {next && (
             <a href={`/projects/${next.id}/`} class="group inline-block">
               <span class="block text-sm text-gray-400 mb-1">下一個作品 →</span>
-              <span class="font-semibold transition-colors group-hover:text-gray-500">{next.title}</span>
+              <span class="font-semibold transition-colors group-hover:text-brand group-hover:underline underline-offset-4 decoration-brand">{next.title}</span>
             </a>
           )}
         </div>
@@ -107,7 +107,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
       <div class="text-center mt-10">
         <a
           href="/projects/"
-          class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-brand-dark hover:border-brand-dark"
+          class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-brand hover:border-brand"
         >
           返回作品集
         </a>

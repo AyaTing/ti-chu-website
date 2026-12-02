@@ -20,7 +20,7 @@ const contacts = contactItems.filter((c) => c.value);
       <p class="text-sm font-semibold text-gray-900 mb-4">網站導覽</p>
       <ul class="grid grid-cols-2 gap-y-2 text-sm text-gray-600">
         {navItems.map((item) => (
-          <li><a href={item.href} class="transition-colors hover:text-brand-dark">{item.label}</a></li>
+          <li><a href={item.href} class="transition-colors hover:text-brand hover:underline underline-offset-4 decoration-brand">{item.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -32,11 +32,11 @@ const contacts = contactItems.filter((c) => c.value);
         {contacts.map((c) => (
           <li>
             <span class="text-gray-500 mr-2">{c.label}</span>
-            {c.href ? <a href={c.href} class="transition-colors hover:text-brand-dark">{c.value}</a> : c.value}
+            {c.href ? <a href={c.href} class="transition-colors hover:text-brand hover:underline underline-offset-4 decoration-brand">{c.value}</a> : c.value}
           </li>
         ))}
         <li>
-          <a href="/contact/" class="inline-block mt-1 text-gray-700 border-b border-gray-300 pb-0.5 transition-colors hover:text-brand-dark hover:border-brand-dark">
+          <a href="/contact/" class="inline-block mt-1 text-gray-700 border-b border-gray-300 pb-0.5 transition-colors hover:text-brand hover:border-brand">
             填寫諮詢表單 →
           </a>
         </li>

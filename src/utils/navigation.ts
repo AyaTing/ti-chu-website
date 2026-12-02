@@ -24,5 +24,5 @@ export const getNavLinkClasses = (
   const baseClasses = ["transition-all", "duration-300"];
   return isNavItemActive(item, currentPath)
     ? [...baseClasses, "font-bold", "text-brand-dark", "scale-110"]
-    : [...baseClasses, "text-gray-500", "hover:text-brand-dark"];
+    : [...baseClasses, "text-gray-500", "hover:text-brand-dark", "hover:underline", "underline-offset-8", "decoration-2", "decoration-brand-soft"];
 };

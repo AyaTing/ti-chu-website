@@ -88,7 +88,7 @@ function PillGroup(props: { id: string; label: string; options: string[]; value:
             aria-pressed={value === option}
             onClick={() => onChange(value === option ? '' : option)}
             className={`px-4 py-2 rounded-full border text-sm transition-colors ${
-              value === option ? 'bg-brand text-white border-brand' : 'border-gray-200 text-gray-600 hover:border-gray-400'
+              value === option ? 'bg-brand text-white border-brand' : 'border-gray-200 text-gray-600 hover:border-brand hover:text-brand-dark'
             }`}
           >
             {option}

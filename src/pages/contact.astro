@@ -35,7 +35,7 @@ import ContactForm from '@/components/react/ContactForm';
               <div>
                 <dt class="text-sm text-gray-500 mb-1">{c.label}</dt>
                 <dd class="text-gray-700">
-                  {c.href ? <a href={c.href} class="transition-colors hover:text-brand-dark">{c.value}</a> : c.value || '—'}
+                  {c.href ? <a href={c.href} class="transition-colors hover:text-brand hover:underline underline-offset-4 decoration-brand">{c.value}</a> : c.value || '—'}
                 </dd>
               </div>
             ))}
