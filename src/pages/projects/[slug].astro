@@ -31,30 +31,43 @@ const imageOffset = project.data.heroImage ? 2 : 1;
   image={project.data.heroImage}
 >
   <article>
-    <!-- Hero Image -->
+    <!-- Hero：主圖滿版，分類與作品名疊在照片左下（下方深色漸層讓白字清楚）；點照片可放大 -->
     {project.data.heroImage ? (
-    <button
-      type="button"
-      class="block w-full h-[60vh] cursor-zoom-in"
-      data-lightbox-index="0"
-      data-lightbox-src={project.data.heroImage}
-      aria-label="放大檢視主圖"
-    >
-      <img
-        src={project.data.heroImage}
-        alt={project.data.title}
-        fetchpriority="high"
-        class="w-full h-full object-cover"
-      />
-    </button>
+    <div class="relative h-[75svh] min-h-[420px]">
+      <button
+        type="button"
+        class="block w-full h-full cursor-zoom-in"
+        data-lightbox-index="0"
+        data-lightbox-src={project.data.heroImage}
+        aria-label="放大檢視主圖"
+      >
+        <img
+          src={project.data.heroImage}
+          alt={project.data.title}
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+      </button>
+      <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-black/10 via-45% to-transparent" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0">
+        <div class="max-w-4xl mx-auto px-4 pb-10 md:pb-14 text-white">
+          <p class="text-sm tracking-[0.2em] opacity-90 mb-2">{project.data.category}</p>
+          <h1 class="text-4xl md:text-5xl font-bold tracking-wider drop-shadow-sm">{project.data.title}</h1>
+        </div>
+      </div>
+    </div>
     ) : (
-      <div class="h-[40vh]"><ImagePlaceholder /></div>
+      <>
+        <div class="h-[40vh]"><ImagePlaceholder /></div>
+        <div class="max-w-4xl mx-auto px-4 pt-12">
+          <p class="text-sm text-gray-500 mb-2">{project.data.category}</p>
+          <h1 class="text-4xl font-bold">{project.data.title}</h1>
+        </div>
+      </>
     )}
     
     <!-- Content -->
     <div class="max-w-4xl mx-auto px-4 py-12">
-      <p class="text-sm text-gray-500 mb-2">{project.data.category}</p>
-      <h1 class="text-4xl font-bold mb-8">{project.data.title}</h1>
       
       <div class="prose lg:prose-xl mb-12">
         <Content />
