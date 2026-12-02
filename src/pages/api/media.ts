@@ -47,8 +47,8 @@ function sanitizeStem(name: string): string {
 }
 
 // Verify the caller's Tina Cloud session: the token must be accepted by Tina's
-// identity API for this project's client ID. Local `tinacms dev` uses a dummy
-// token, so verification is skipped in dev only.
+// identity API for this project's client ID and belong to a verified user.
+// Local `tinacms dev` uses a dummy token, so verification is skipped in dev only.
 async function isAuthenticated(request: Request): Promise<boolean> {
   if (import.meta.env.DEV) return true;
 
@@ -59,9 +59,23 @@ async function isAuthenticated(request: Request): Promise<boolean> {
   try {
     const res = await fetch(`https://identity.tinajs.io/v2/apps/${clientId}/currentUser`, {
       headers: { Authorization: authorization },
+      signal: AbortSignal.timeout(10_000),
     });
-    return res.ok;
-  } catch {
+    if (!res.ok) return false;
+    // Tina's own @tinacms/auth rule (user.verified), plus rejecting explicitly disabled users.
+    // clientId is fixed server-side, never taken from the request.
+    const user = (await res.json()) as { verified?: unknown; enabled?: unknown } | null;
+    const ok = user?.verified === true && user?.enabled !== false;
+    if (!ok) {
+      console.warn('Media auth rejected: Tina user not verified/enabled', {
+        hasVerified: user != null && 'verified' in user,
+        hasEnabled: user != null && 'enabled' in user,
+      });
+    }
+    return ok;
+  } catch (e) {
+    // Timeout, identity outage or bad JSON: fail closed, log only the error type.
+    console.warn('Media auth error', (e as Error)?.name);
     return false;
   }
 }
