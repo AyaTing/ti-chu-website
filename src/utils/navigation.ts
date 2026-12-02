@@ -7,9 +7,9 @@ export const isNavItemActive = (
   item: NavItem,
   currentPath: string,
 ): boolean => {
-  return item.exact
-    ? currentPath === item.href
-    : currentPath.startsWith(item.href);
+  // 正式網站的網址結尾有斜線（/about/），比對前先去掉
+  const path = currentPath.length > 1 ? currentPath.replace(/\/+$/, "") : currentPath;
+  return item.exact ? path === item.href : path.startsWith(item.href);
 };
 
 /**
@@ -19,8 +19,8 @@ export const getNavLinkClasses = (
   item: NavItem,
   currentPath: string,
 ): string[] => {
-  const baseClasses = ["transition-all", "hover:text-gray-600"];
-  const activeClass = isNavItemActive(item, currentPath) ? "font-semibold" : "";
-
-  return activeClass ? [...baseClasses, activeClass] : baseClasses;
+  const baseClasses = ["transition-all", "duration-300"];
+  return isNavItemActive(item, currentPath)
+    ? [...baseClasses, "font-bold", "text-black", "scale-110"]
+    : [...baseClasses, "text-gray-500", "hover:text-black"];
 };

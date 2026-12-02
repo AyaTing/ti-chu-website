@@ -1,6 +1,6 @@
 ---
 import { navItems } from '@/config/navigation';
-import { getNavLinkClasses } from '@/utils/navigation';
+import { getNavLinkClasses, isNavItemActive } from '@/utils/navigation';
 
 const currentPath = Astro.url.pathname;
 ---
@@ -26,7 +26,14 @@ const currentPath = Astro.url.pathname;
       {navItems.map(item => (
         <a 
           href={item.href}
-          class:list={getNavLinkClasses(item, currentPath)}
+          class:list={[
+            ...getNavLinkClasses(item, currentPath),
+            // 用隱藏的粗體文字預留寬度，切換粗細時旁邊的項目不會跳動
+            'inline-flex flex-col items-center',
+            'after:content-[attr(data-label)] after:font-bold after:h-0 after:invisible after:overflow-hidden',
+          ]}
+          data-label={item.label}
+          aria-current={isNavItemActive(item, currentPath) ? 'page' : undefined}
         >
           {item.label}
         </a>
@@ -69,7 +76,8 @@ const currentPath = Astro.url.pathname;
       {navItems.map(item => (
         <a 
           href={item.href}
-          class:list={[...getNavLinkClasses(item, currentPath), 'block', 'py-2']}
+          class:list={[...getNavLinkClasses(item, currentPath), 'block', 'py-2', 'origin-right']}
+          aria-current={isNavItemActive(item, currentPath) ? 'page' : undefined}
         >
           {item.label}
         </a>
