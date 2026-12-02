@@ -18,8 +18,8 @@ export const company: Company = {
   address: '',
   phone: '',
   lineId: '',
-  email: '',
-  hours: '',
+  email: 'tichuint@gmail.com',
+  hours: '08:00 – 20:00',
 };
 
 export interface ContactItem {
@@ -28,11 +28,14 @@ export interface ContactItem {
   href?: string;
 }
 
-/** 依固定順序列出聯絡方式；電話、Email 附可點擊連結 */
+/**
+ * 依固定順序列出聯絡方式；電話、Email 附可點擊連結。
+ * 公司地址、電話、Line ID 目前不公開：之後要顯示，把下面註解掉的那幾行恢復即可。
+ */
 export const contactItems: ContactItem[] = [
-  { label: '公司地址', value: company.address },
-  { label: '電話', value: company.phone, href: company.phone ? `tel:${company.phone.replace(/[^\d+]/g, '')}` : undefined },
-  { label: 'Line ID', value: company.lineId },
+  // { label: '公司地址', value: company.address },
+  // { label: '電話', value: company.phone, href: company.phone ? `tel:${company.phone.replace(/[^\d+]/g, '')}` : undefined },
+  // { label: 'Line ID', value: company.lineId },
   { label: 'Email', value: company.email, href: company.email ? `mailto:${company.email}` : undefined },
   { label: '營業時間', value: company.hours },
 ];

@@ -13,8 +13,10 @@ import PageHeader from '@/components/astro/PageHeader.astro';
       
       <!-- 簡介 -->
       <div class="max-w-2xl mx-auto mb-20 text-center">
-        <p class="text-lg md:text-xl text-gray-600 leading-loose">
-          設計源於溝通及探索，好的空間設計來自生活與成長中的細膩觀察。我們致力於空間塑造，透過聆聽您的故事，將生活體悟轉換為設計語彙，打造適合您的專屬空間。
+        <p class="text-lg md:text-xl text-gray-600 leading-loose md:break-keep text-balance">
+          <!-- 兩句分行：前句是理念，後句是我們怎麼做；電腦版 break-keep 讓換行停在標點（手機太窄會超出，不用），text-balance 讓每行長度平均 -->
+          <span class="block">設計源於溝通及探索，好的空間設計來自生活與成長中的細膩觀察。</span>
+          <span class="block mt-2">我們致力於空間塑造，透過聆聽您的故事，將生活體悟轉換為設計語彙，打造適合您的專屬空間。</span>
         </p>
       </div>
       

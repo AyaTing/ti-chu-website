@@ -203,7 +203,7 @@ export default function ContactForm() {
 
       <div ref={widgetEl} />
       {turnstileFailed && (
-        <p className="text-sm text-red-600">人機驗證載入失敗，請重新整理頁面，或直接以電話與我們聯繫。</p>
+        <p className="text-sm text-red-600">人機驗證載入失敗，請重新整理頁面後再試一次。</p>
       )}
 
       {status === 'error' && (
