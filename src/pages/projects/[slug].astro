@@ -16,7 +16,11 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<Layout title={`${project.data.title} | Ti Chu Interior Design`}>
+<Layout
+  title={`${project.data.title} | Ti Chu Interior Design`}
+  description={`${project.data.title.trim()}｜${project.data.category}・帝筑室內設計作品`}
+  image={project.data.heroImage}
+>
   <article>
     <!-- Hero Image -->
     <div class="w-full h-[60vh]">

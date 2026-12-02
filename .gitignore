@@ -39,3 +39,5 @@ worker-configuration.d.ts
 # agentflow private notebook (public repo)
 .agentflow/*.devlog.md
 .agentflow/*.archive.md
+.agentflow/artifacts/*
+!.agentflow/artifacts/.gitkeep
