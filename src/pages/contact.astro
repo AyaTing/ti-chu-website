@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
+import { company } from '@/config/site';
 import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 import ContactForm from '@/components/react/ContactForm';
 ---
@@ -33,27 +34,27 @@ import ContactForm from '@/components/react/ContactForm';
           <div class="bg-white p-8 rounded-lg shadow-sm space-y-5">
             <div>
               <p class="text-sm text-gray-400 mb-1">公司名稱</p>
-              <p class="font-semibold">帝筑室內設計</p>
+              <p class="font-semibold">{company.name}</p>
             </div>
             <div>
               <p class="text-sm text-gray-400 mb-1">公司地址</p>
-              <p class="text-gray-600">—</p>
+              <p class="text-gray-600">{company.address || '—'}</p>
             </div>
             <div>
               <p class="text-sm text-gray-400 mb-1">電話</p>
-              <span class="text-gray-600">—</span>
+              <span class="text-gray-600">{company.phone || '—'}</span>
             </div>
             <div>
               <p class="text-sm text-gray-400 mb-1">Line ID</p>
-              <p class="text-gray-600">—</p>
+              <p class="text-gray-600">{company.lineId || '—'}</p>
             </div>
             <div>
               <p class="text-sm text-gray-400 mb-1">Email</p>
-              <span class="text-gray-600">—</span>
+              <span class="text-gray-600">{company.email || '—'}</span>
             </div>
             <div>
               <p class="text-sm text-gray-400 mb-1">營業時間</p>
-              <p class="text-gray-600">—</p>
+              <p class="text-gray-600">{company.hours || '—'}</p>
             </div>
           </div>
         </div>

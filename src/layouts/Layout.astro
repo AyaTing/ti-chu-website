@@ -2,6 +2,8 @@
 import '@fontsource/cormorant-garamond/latin-500.css';
 import '@/styles/global.css';
 import Navigation from '@/components/astro/Navigation.astro';
+import Footer from '@/components/astro/Footer.astro';
+import FloatingCta from '@/components/astro/FloatingCta.astro';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -16,6 +18,7 @@ const {
   image,
 } = Astro.props;
 
+const showFloatingCta = !Astro.url.pathname.startsWith('/contact');
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // 沒有指定（或作品沒有主圖）時用品牌預設分享圖
 const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
@@ -50,9 +53,13 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('reveal-ready'));
     </script>
   </head>
-  <body class="min-h-screen bg-white">
+  <body class="min-h-screen bg-white flex flex-col">
     <Navigation />
-    <slot />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    {showFloatingCta && <FloatingCta />}
   </body>
 </html>
 
@@ -60,11 +67,13 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
   import { initMobileMenu } from '@/scripts/mobileMenu';
   import { initReveal } from '@/scripts/reveal';
   import { initLightbox } from '@/scripts/lightbox';
+  import { initFloatingCta } from '@/scripts/floatingCta';
 
   // astro:page-load 在第一次載入與每次換頁後都會觸發
   document.addEventListener('astro:page-load', () => {
     initMobileMenu();
     initReveal();
     initLightbox();
+    initFloatingCta();
   });
 </script>
