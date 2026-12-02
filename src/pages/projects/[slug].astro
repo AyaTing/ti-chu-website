@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { getCollection, render } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import ImagePlaceholder from '@/components/astro/ImagePlaceholder.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -24,6 +25,7 @@ const extraImages = project.data.images ?? [];
 >
   <article>
     <!-- Hero Image -->
+    {project.data.heroImage ? (
     <button
       type="button"
       class="block w-full h-[60vh] cursor-zoom-in"
@@ -38,6 +40,9 @@ const extraImages = project.data.images ?? [];
         class="w-full h-full object-cover"
       />
     </button>
+    ) : (
+      <div class="h-[40vh]"><ImagePlaceholder /></div>
+    )}
     
     <!-- Content -->
     <div class="max-w-4xl mx-auto px-4 py-12">

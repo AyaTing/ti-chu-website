@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import ImagePlaceholder from '@/components/astro/ImagePlaceholder.astro';
 import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 
 const projects = await getCollection('projects');
@@ -132,20 +133,22 @@ const featured = projects
                 group-hover:shadow-2xl
                 group-hover:-translate-y-2
               ">
-                <img 
-                  src={project.data.heroImage} 
-                  alt={project.data.title}
-                  loading="lazy"
-                  decoding="async"
-                  class="
-                    w-full 
-                    h-full 
-                    object-cover
-                    transition-transform
-                    duration-700
-                    group-hover:scale-110
-                  "
-                />
+                {project.data.heroImage ? (
+                  <img 
+                    src={project.data.heroImage} 
+                    alt={project.data.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="
+                      w-full 
+                      h-full 
+                      object-cover
+                      transition-transform
+                      duration-700
+                      group-hover:scale-110
+                    "
+                  />
+                ) : <ImagePlaceholder />}
               </div>
               <h3 class="text-xl font-semibold group-hover:text-gray-600 transition-colors">
                 {project.data.title}

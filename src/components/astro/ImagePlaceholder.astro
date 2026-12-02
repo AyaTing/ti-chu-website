@@ -1,0 +1,11 @@
+---
+/** 作品還沒有主圖時的灰底佔位（logo 圖示淡化置中） */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['w-full h-full bg-stone-100 flex items-center justify-center', className]}>
+  <img src="/images/logo-icon.png" alt="" width="64" height="65" class="w-16 h-auto opacity-25" />
+</div>
