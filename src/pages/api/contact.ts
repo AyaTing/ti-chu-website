@@ -66,14 +66,6 @@ export const POST: APIRoute = async ({ request }) => {
   const budget = toStr(body['budget']);
   const time = toStr(body['time']);
 
-  // Honeypot: bots fill the hidden field. Reply success so they don't retry, but send nothing.
-  if (toStr(body['website'])) {
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
   if ([name, phone, lineId, email, address, size, type, budget, time].some((v) => v.length > MAX_FIELD_LENGTH)) {
     return new Response(JSON.stringify({ error: '欄位內容過長' }), {
       status: 400,
