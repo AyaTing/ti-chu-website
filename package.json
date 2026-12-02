@@ -17,6 +17,7 @@
 		"@astrojs/cloudflare": "^12.6.12",
 		"@astrojs/react": "^4.4.2",
 		"@astrojs/sitemap": "^3.7.0",
+		"@fontsource/cormorant-garamond": "^5.3.0",
 		"@tailwindcss/vite": "^4.1.18",
 		"@tinacms/cli": "^2.2.6",
 		"@types/react": "^19.2.14",

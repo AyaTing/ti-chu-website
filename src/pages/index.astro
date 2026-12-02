@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import '@fontsource/cormorant-garamond/latin-500.css';
 
 const projects = await getCollection('projects');
 const featured = projects
@@ -22,7 +23,7 @@ const featured = projects
         <h1 class="text-5xl md:text-7xl font-bold tracking-widest">
           帝筑室內設計
         </h1>
-        <p class="font-serif text-base md:text-xl tracking-[0.25em] text-gray-500">
+        <p class="font-['Cormorant_Garamond',Georgia,serif] font-medium text-lg md:text-2xl tracking-[0.25em] text-gray-500">
           Ti Chu Interior Design
         </p>
       </div>
@@ -32,7 +33,7 @@ const featured = projects
         text-gray-600
         animate-fade-in-delay
       ">
-        室內設計 · 空間美學
+        空間美學 · 規劃與施工整合
       </p>
       
       <div class="pt-8 animate-fade-in-delay-2">
