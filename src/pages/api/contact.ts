@@ -7,6 +7,24 @@ const MAX_FIELD_LENGTH = 200;
 
 const toStr = (v: unknown) => typeof v === 'string' ? v : '';
 
+async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
+  const form = new FormData();
+  form.append('secret', secret);
+  form.append('response', token);
+  if (ip) form.append('remoteip', ip);
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(10_000),
+    });
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch {
+    return false;
+  }
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -19,8 +37,9 @@ function escapeHtml(str: string): string {
 export const POST: APIRoute = async ({ request }) => {
   const apiKey = import.meta.env.RESEND_API_KEY as string;
   const toEmail = import.meta.env.CONTACT_EMAIL as string;
+  const turnstileSecret = import.meta.env.TURNSTILE_SECRET_KEY as string;
 
-  if (!apiKey || !toEmail) {
+  if (!apiKey || !toEmail || !turnstileSecret) {
     return new Response(JSON.stringify({ error: 'Server misconfiguration' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
@@ -65,6 +84,22 @@ export const POST: APIRoute = async ({ request }) => {
   if (!name || !phone) {
     return new Response(JSON.stringify({ error: '姓名與電話為必填' }), {
       status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  // Turnstile: verify the visitor is human before spending a Resend send.
+  const turnstileToken = toStr(body['turnstileToken']);
+  if (!turnstileToken || turnstileToken.length > 2048) {
+    return new Response(JSON.stringify({ error: '請先完成人機驗證' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (!(await verifyTurnstile(turnstileToken, turnstileSecret, ip))) {
+    return new Response(JSON.stringify({ error: '人機驗證失敗，請重新驗證後再送出' }), {
+      status: 403,
       headers: { 'Content-Type': 'application/json' },
     });
   }

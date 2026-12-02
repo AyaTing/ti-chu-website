@@ -1,4 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { TURNSTILE_SITE_KEY } from '@/config/turnstile';
+
+interface TurnstileApi {
+  render(el: HTMLElement, options: Record<string, unknown>): string;
+  reset(widgetId?: string): void;
+  remove(widgetId: string): void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+function loadTurnstile(): Promise<TurnstileApi> {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  return new Promise((resolve, reject) => {
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
+    if (!script) {
+      script = document.createElement('script');
+      script.src = TURNSTILE_SRC;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load', () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('Turnstile unavailable'))));
+    script.addEventListener('error', () => reject(new Error('Turnstile failed to load')));
+  });
+}
 
 const SIZES = ['30坪以內', '30–50坪', '50–100坪', '100坪以上'];
 const TYPES = ['預售屋', '毛胚屋', '新成屋', '透天', '商業空間'];
@@ -13,11 +43,49 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
+  const widgetEl = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadTurnstile()
+      .then((turnstile) => {
+        if (cancelled || !widgetEl.current) return;
+        widgetId.current = turnstile.render(widgetEl.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          language: 'zh-tw',
+          callback: (token: string) => setTurnstileToken(token),
+          'expired-callback': () => setTurnstileToken(''),
+          'error-callback': () => setTurnstileToken(''),
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setTurnstileFailed(true);
+      });
+    return () => {
+      cancelled = true;
+      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, []);
+
+  // A token is single-use: after any submit attempt, get a fresh one.
+  const resetTurnstile = () => {
+    setTurnstileToken('');
+    if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
+  };
 
   const set = (key: string, value: string) => setForm(prev => ({ ...prev, [key]: value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setStatus('error');
+      setErrorMsg('請先完成人機驗證');
+      return;
+    }
     setStatus('loading');
     setErrorMsg('');
 
@@ -25,7 +93,7 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, turnstileToken }),
       });
       if (!res.ok) {
         const text = await res.text();
@@ -33,10 +101,13 @@ export default function ContactForm() {
         try { msg = JSON.parse(text).error || msg; } catch { /* non-JSON response */ }
         throw new Error(msg);
       }
+      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
+      widgetId.current = null;
       setStatus('success');
     } catch (err) {
       setStatus('error');
       setErrorMsg(err instanceof Error ? err.message : '發送失敗，請稍後再試');
+      resetTurnstile();
     }
   };
 
@@ -206,13 +277,18 @@ export default function ContactForm() {
         </div>
       </div>
 
+      <div ref={widgetEl} />
+      {turnstileFailed && (
+        <p className="text-sm text-red-600">人機驗證載入失敗，請重新整理頁面，或直接以電話與我們聯繫。</p>
+      )}
+
       {status === 'error' && (
         <p className="text-sm text-red-600">{errorMsg}</p>
       )}
 
       <button
         type="submit"
-        disabled={status === 'loading'}
+        disabled={status === 'loading' || !turnstileToken}
         className="w-full px-8 py-4 bg-black text-white rounded-full hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' ? '傳送中…' : '送出詢問'}
