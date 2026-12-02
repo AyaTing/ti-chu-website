@@ -35,3 +35,7 @@ worker-configuration.d.ts
 # Editor
 .vscode/*
 !.vscode/extensions.json
+
+# agentflow private notebook (public repo)
+.agentflow/*.devlog.md
+.agentflow/*.archive.md
