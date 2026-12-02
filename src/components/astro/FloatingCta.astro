@@ -1,11 +1,20 @@
 ---
-/** 右下角浮動「預約諮詢」按鈕：往下捲一段後出現（src/scripts/floatingCta.ts），聯絡頁不顯示 */
+/**
+ * 右下角浮動「預約諮詢」按鈕（聯絡頁不顯示，由 Layout 決定）。
+ * 首頁往下捲一段後才出現（主視覺已有按鈕），其他頁一開始就顯示。
+ */
+const isHome = Astro.url.pathname === '/';
+const hiddenClasses = 'translate-y-4 opacity-0 pointer-events-none';
 ---
 
 <a
   href="/contact"
   id="floating-cta"
-  class="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-black text-white text-sm font-medium shadow-lg transition-all duration-300 hover:bg-gray-800 hover:scale-105 translate-y-4 opacity-0 pointer-events-none"
+  data-show-after={isHome ? 300 : 0}
+  class:list={[
+    'fixed bottom-5 right-5 md:bottom-8 md:right-8 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-black text-white text-sm font-medium shadow-lg transition-all duration-300 hover:bg-gray-800 hover:scale-105',
+    isHome && hiddenClasses,
+  ]}
   aria-label="預約諮詢，前往聯絡表單"
 >
   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
