@@ -1,0 +1,17 @@
+---
+/** 品牌區塊：米色底＋logo 圖示＋公司中英文名（聯絡頁、關於頁共用；之後有空間照片可換掉） */
+import { company } from '@/config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['rounded-lg bg-brand-bg flex flex-col items-center justify-center gap-5', className]}>
+  <img src="/images/logo-icon.png" alt="" width="112" height="113" class="w-24 md:w-28 h-auto opacity-90" />
+  <div class="text-center">
+    <p class="text-xl font-semibold tracking-[0.2em] text-brand-dark">{company.name}</p>
+    <p class="font-display uppercase text-xs tracking-[0.3em] text-brand mt-2">{company.nameEn}</p>
+  </div>
+</div>

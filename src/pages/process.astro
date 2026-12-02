@@ -54,7 +54,7 @@ const steps = [
 ---
 
 <Layout title="帝筑｜委託流程">
-  <div class="min-h-screen bg-linear-to-b from-white to-gray-50">
+  <div class="min-h-screen bg-linear-to-b from-white to-brand-bg">
     <div class="max-w-5xl mx-auto px-4 py-24">
       <!-- 標題 -->
       <PageHeader title="委託流程" en="Process" description="從初步洽談到完工交屋，我們陪您走過每一步" />
@@ -62,16 +62,16 @@ const steps = [
       <!-- 流程步驟 -->
       <div class="space-y-8 mb-4">
         {steps.map((step, index) => (
-          <div class="relative flex gap-8 items-start group" data-reveal>
-            <!-- 編號 -->
-            <div class="shrink-0 w-24 h-24 flex items-center justify-center">
-              <span class="font-display text-6xl font-normal text-brand-soft group-hover:text-brand transition-colors">
+          <div class="relative flex flex-col md:flex-row gap-2 md:gap-8 items-start group" data-reveal>
+            <!-- 編號：手機放卡片上方（卡片才有足夠寬度），電腦放左側 -->
+            <div class="shrink-0 md:w-24 md:h-24 flex items-center md:justify-center">
+              <span class="font-display text-4xl md:text-6xl font-normal text-brand-soft group-hover:text-brand transition-colors">
                 {step.number}
               </span>
             </div>
             
             <!-- 內容 -->
-            <div class="flex-1 bg-white p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-full md:flex-1 bg-white p-6 md:p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
               <div class="flex items-start justify-between mb-4">
                 <h2 class="text-2xl font-bold">{step.title}</h2>
               </div>
@@ -80,7 +80,7 @@ const steps = [
             
             {/* 連接線 */}
             {index < steps.length - 1 && (
-              <div class="absolute left-12 mt-24 w-0.5 h-8 bg-gray-200"></div>
+              <div class="hidden md:block absolute left-12 mt-24 w-0.5 h-8 bg-gray-200"></div>
             )}
           </div>
         ))}

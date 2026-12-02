@@ -4,11 +4,12 @@ export const prerender = true;
 import Layout from '@/layouts/Layout.astro';
 import { company, contactItems } from '@/config/site';
 import PageHeader from '@/components/astro/PageHeader.astro';
+import BrandBlock from '@/components/astro/BrandBlock.astro';
 import ContactForm from '@/components/react/ContactForm';
 ---
 
 <Layout title="帝筑｜聯絡我們">
-  <div class="min-h-screen bg-linear-to-b from-white to-gray-50">
+  <div class="min-h-screen bg-linear-to-b from-white to-brand-bg">
     <div class="max-w-5xl mx-auto px-4 py-24">
 
       <PageHeader title="聯絡我們" en="Contact" description="歡迎與我們討論您的空間設計需求" />
@@ -19,13 +20,7 @@ import ContactForm from '@/components/react/ContactForm';
         <!-- 左：公司資訊 -->
         <div class="space-y-6">
           <!-- 品牌區塊（之後有空間照片再換成照片） -->
-          <div class="aspect-4/3 rounded-lg bg-brand-bg flex flex-col items-center justify-center gap-5">
-            <img src="/images/logo-icon.png" alt="" width="112" height="113" class="w-24 md:w-28 h-auto opacity-90" />
-            <div class="text-center">
-              <p class="text-xl font-semibold tracking-[0.2em] text-brand-dark">{company.name}</p>
-              <p class="font-display uppercase text-xs tracking-[0.3em] text-brand mt-2">{company.nameEn}</p>
-            </div>
-          </div>
+          <BrandBlock class="aspect-4/3" />
           <dl class="bg-white p-8 rounded-lg shadow-sm space-y-5">
             <div>
               <dt class="text-sm text-gray-500 mb-1">公司名稱</dt>

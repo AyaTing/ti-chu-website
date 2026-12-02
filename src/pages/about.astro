@@ -3,56 +3,61 @@ export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/astro/PageHeader.astro';
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
+import BrandBlock from '@/components/astro/BrandBlock.astro';
+
+const philosophy = [
+  { title: '以人為本', desc: '深入了解使用者需求，打造最適合的生活空間' },
+  { title: '永續設計', desc: '選用環保材料，創造經得起時間考驗的設計' },
+  { title: '細節至上', desc: '從規劃到施工，每個環節都精準把關' },
+];
+const services = ['住宅空間設計', '商業空間設計', '舊屋翻新改造', '軟裝搭配規劃', '施工監造管理'];
 ---
 
 <Layout title="帝筑｜關於帝筑">
-  <div class="min-h-screen bg-linear-to-b from-white to-gray-50">
-    <div class="max-w-4xl mx-auto px-4 py-24">
-      <!-- 標題 -->
+  <div class="bg-linear-to-b from-white to-brand-bg">
+    <div class="max-w-6xl mx-auto px-4 pt-20 pb-20">
       <PageHeader title="關於帝筑" en="About Us" />
-      
-      <!-- 簡介 -->
-      <div class="max-w-2xl mx-auto mb-20 text-center">
-        <p class="text-lg md:text-xl text-gray-600 leading-loose md:break-keep text-balance">
-          <!-- 兩句分行：前句是理念，後句是我們怎麼做；電腦版 break-keep 讓換行停在標點（手機太窄會超出，不用），text-balance 讓每行長度平均 -->
-          <span class="block">設計源於溝通及探索，好的空間設計來自生活與成長中的細膩觀察。</span>
-          <span class="block mt-2">我們致力於空間塑造，透過聆聽您的故事，將生活體悟轉換為設計語彙，打造適合您的專屬空間。</span>
-        </p>
-      </div>
-      
-      <!-- 設計理念 -->
-      <section class="mb-16">
-        <h2 class="text-3xl font-bold mb-8">設計理念</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { title: '以人為本', desc: '深入了解使用者需求，打造最適合的生活空間' },
-            { title: '永續設計', desc: '選用環保材料，創造經得起時間考驗的設計' },
-            { title: '細節至上', desc: '從規劃到施工，每個環節都精準把關' },
-          ].map((item, i) => (
-            <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow" data-reveal style={`--reveal-delay: ${i * 0.1}s`}>
-              <h3 class="text-xl font-semibold mb-3">{item.title}</h3>
-              <p class="text-gray-600">{item.desc}</p>
+
+      <!-- 簡介：左品牌區塊（之後可換成工作室照片）、右文字 -->
+      <section class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20">
+        <BrandBlock class="aspect-4/3" />
+        <div>
+          <p class="font-display uppercase text-sm tracking-[0.3em] text-brand mb-4">Our Story</p>
+          <p class="text-2xl md:text-3xl font-semibold leading-relaxed mb-5">設計源於溝通及探索。</p>
+          <p class="text-lg text-gray-600 leading-loose mb-4">好的空間設計來自生活與成長中的細膩觀察。</p>
+          <p class="text-lg text-gray-600 leading-loose">我們致力於空間塑造，透過聆聽您的故事，將生活體悟轉換為設計語彙，打造適合您的專屬空間。</p>
+        </div>
+      </section>
+
+      <!-- 設計理念：三欄，無卡片，上方細線 -->
+      <section class="mb-20">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold mb-2">設計理念</h2>
+          <EnSubtitle>Philosophy</EnSubtitle>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+          {philosophy.map((item, i) => (
+            <div class="border-t border-brand-soft pt-6">
+              <p class="font-display text-4xl text-brand-soft mb-4">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="text-xl font-semibold tracking-wider mb-3">{item.title}</h3>
+              <p class="text-gray-600 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
-      
-      <!-- 服務項目 -->
-      <section data-reveal>
-        <h2 class="text-3xl font-bold mb-8">服務項目</h2>
-        <ul class="space-y-4">
-          {[
-            '住宅空間設計',
-            '商業空間設計',
-            '舊屋翻新改造',
-            '軟裝搭配規劃',
-            '施工監造管理',
-          ].map(item => (
-            <li class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-brand mt-1 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              <span class="text-lg">{item}</span>
+
+      <!-- 服務項目：左標題、右清單 -->
+      <section class="grid md:grid-cols-3 gap-10">
+        <div>
+          <h2 class="text-3xl font-bold mb-2">服務項目</h2>
+          <EnSubtitle>Services</EnSubtitle>
+        </div>
+        <ul class="md:col-span-2 grid sm:grid-cols-2 gap-x-10">
+          {services.map((item, i) => (
+            <li class="flex items-baseline gap-4 border-b border-brand-soft/60 py-4">
+              <span class="font-display text-brand-soft">{String(i + 1).padStart(2, '0')}</span>
+              <span class="text-lg tracking-wider">{item}</span>
             </li>
           ))}
         </ul>
