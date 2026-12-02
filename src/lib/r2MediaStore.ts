@@ -9,6 +9,35 @@ async function parseApiError(res: Response, fallback: string): Promise<string> {
   }
 }
 
+// Uploads are re-drawn in the browser before they leave the editor's machine:
+// this drops all EXIF/XMP metadata (e.g. GPS location of a client's home), keeps
+// the correct orientation, and shrinks oversized phone photos.
+const MAX_EDGE = 2560;
+const QUALITY = 0.85;
+// GIF (animation) and AVIF (browsers can't encode it) are uploaded unchanged;
+// anything else that can't be re-drawn is rejected.
+const PASSTHROUGH_TYPES = new Set(['image/gif', 'image/avif']);
+const REENCODE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
+async function prepareImage(file: File): Promise<File> {
+  if (PASSTHROUGH_TYPES.has(file.type)) return file;
+  try {
+    if (!REENCODE_TYPES.has(file.type)) throw new Error('unsupported type');
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, file.type, QUALITY));
+    if (!blob) throw new Error('encode failed');
+    return new File([blob], file.name, { type: blob.type, lastModified: file.lastModified });
+  } catch {
+    throw new Error('無法處理這張圖片，請改用 JPG、PNG、GIF、WebP 或 AVIF 檔案');
+  }
+}
+
 // Tina only renders previews from item.thumbnails; R2 has no resizing, so every size is the original.
 const thumbnailsFor = (src: string) => ({ '75x75': src, '400x400': src, '1000x1000': src });
 
@@ -30,7 +59,7 @@ export class R2MediaStore implements MediaStore {
 
     for (const { file, directory } of files) {
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', await prepareImage(file));
       if (directory) formData.append('directory', directory);
 
       const res = await this.client.authProvider.fetchWithToken('/api/media', { method: 'POST', body: formData });
