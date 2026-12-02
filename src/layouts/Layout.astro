@@ -52,11 +52,15 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
     <script is:inline>
       // 有 JS 才先隱藏待進場的元素（見 global.css），避免首屏閃爍；換頁時 <html> 屬性會被替換，所以換頁後再加一次。
       // 保險：若 3 秒內主程式（src/scripts/reveal.ts）沒有啟動，就移除這個 class，內容直接顯示。
-      document.documentElement.classList.add('reveal-ready');
-      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('reveal-ready'));
-      setTimeout(() => {
-        if (!window.__revealStarted) document.documentElement.classList.remove('reveal-ready');
-      }, 3000);
+      const armReveal = () => {
+        document.documentElement.classList.add('reveal-ready');
+        window.__revealStarted = false;
+        setTimeout(() => {
+          if (!window.__revealStarted) document.documentElement.classList.remove('reveal-ready');
+        }, 3000);
+      };
+      armReveal();
+      document.addEventListener('astro:after-swap', armReveal);
     </script>
   </head>
   <body class="min-h-screen bg-white flex flex-col">

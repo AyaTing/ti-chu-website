@@ -58,7 +58,7 @@ function Field(props: {
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
-        {label} {required && <span className="text-gray-500">*</span>}
+        {label} {required && <span className="text-gray-500" aria-hidden="true">*</span>}
       </label>
       <input
         id={id}
@@ -74,7 +74,7 @@ function Field(props: {
   );
 }
 
-/** 單選膠囊按鈕組：aria-pressed 告訴報讀軟體目前選了哪一個 */
+/** 單選膠囊按鈕組：aria-pressed 告訴報讀軟體目前選了哪一個；再點一次已選的項目可取消 */
 function PillGroup(props: { id: string; label: string; options: string[]; value: string; onChange: (value: string) => void }) {
   const { id, label, options, value, onChange } = props;
   return (
@@ -86,7 +86,7 @@ function PillGroup(props: { id: string; label: string; options: string[]; value:
             key={option}
             type="button"
             aria-pressed={value === option}
-            onClick={() => onChange(option)}
+            onClick={() => onChange(value === option ? '' : option)}
             className={`px-4 py-2 rounded-full border text-sm transition-colors ${
               value === option ? 'bg-brand text-white border-brand' : 'border-gray-200 text-gray-600 hover:border-gray-400'
             }`}
