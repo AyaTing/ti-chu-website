@@ -1,6 +1,6 @@
 ---
 title: 土城金城舞
-category: 設計作品
+category: 住宅
 heroImage: 'https://pub-5c6c4c0583ec49659c2c1653ed4d7fa4.r2.dev/tucheng-jinchengwu/IMG_7033-06c30c70.jpg'
 images:
   - 'https://pub-5c6c4c0583ec49659c2c1653ed4d7fa4.r2.dev/tucheng-jinchengwu/VC040504_Original-1f18bcb3.jpg'

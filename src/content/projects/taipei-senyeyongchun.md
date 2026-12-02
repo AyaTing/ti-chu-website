@@ -1,6 +1,6 @@
 ---
 title: 台北森業永春
-category: 設計作品
+category: 住宅
 heroImage: 'https://pub-5c6c4c0583ec49659c2c1653ed4d7fa4.r2.dev/taipei-senyeyongchun/%E6%B0%B8%E6%98%A5%E5%AE%A2%E8%AE%8A%E6%A1%883D%E4%BF%AE%E6%94%B9%E4%B8%89_210309_3-dd7aa018.jpg'
 images:
   - 'https://pub-5c6c4c0583ec49659c2c1653ed4d7fa4.r2.dev/taipei-senyeyongchun/%E6%B0%B8%E6%98%A5%E5%AE%A2%E8%AE%8A%E6%A1%883D%E4%BF%AE%E6%94%B9%E4%B8%89_210309_0-d3af3523.jpg'
