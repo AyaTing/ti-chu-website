@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 import ContactForm from '@/components/react/ContactForm';
 ---
 
@@ -11,7 +12,8 @@ import ContactForm from '@/components/react/ContactForm';
 
       <!-- 標題 -->
       <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold mb-4">聯絡我們</h1>
+        <h1 class="text-5xl font-bold mb-2">聯絡我們</h1>
+        <EnSubtitle class="mb-6">Contact</EnSubtitle>
         <p class="text-xl text-gray-600">歡迎與我們討論您的空間設計需求</p>
       </div>
 

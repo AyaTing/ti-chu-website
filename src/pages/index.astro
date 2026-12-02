@@ -3,7 +3,7 @@ export const prerender = true;
 
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import '@fontsource/cormorant-garamond/latin-500.css';
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 
 const projects = await getCollection('projects');
 const featured = projects
@@ -23,7 +23,7 @@ const featured = projects
         <h1 class="text-5xl md:text-7xl font-bold tracking-widest">
           帝筑室內設計
         </h1>
-        <p class="font-['Cormorant_Garamond',Georgia,serif] font-medium text-lg md:text-2xl tracking-[0.25em] text-gray-500">
+        <p class="font-display font-medium text-lg md:text-2xl tracking-[0.25em] text-gray-500">
           Ti Chu Interior Design
         </p>
       </div>
@@ -68,7 +68,10 @@ const featured = projects
   <!-- 委託流程 -->
   <section class="py-24 bg-white">
     <div class="max-w-5xl mx-auto px-4">
-      <h2 data-reveal class="text-4xl font-bold text-center mb-16">委託流程</h2>
+      <div data-reveal class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-2">委託流程</h2>
+        <EnSubtitle>Process</EnSubtitle>
+      </div>
       
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         {[
@@ -83,9 +86,10 @@ const featured = projects
             style={`--reveal-delay: ${i * 0.15}s`}
           >
             <div class="
-              text-5xl 
-              font-bold 
-              text-gray-200
+              text-6xl
+              font-display
+              font-medium
+              text-gray-300
               transition-colors
               duration-300
               group-hover:text-gray-400
@@ -104,7 +108,10 @@ const featured = projects
   {featured.length > 0 && (
     <section class="py-24 bg-linear-to-b from-white to-gray-50">
       <div class="max-w-7xl mx-auto px-4">
-        <h2 data-reveal class="text-4xl font-bold text-center mb-16">精選作品</h2>
+        <div data-reveal class="text-center mb-16">
+          <h2 class="text-4xl font-bold mb-2">精選作品</h2>
+          <EnSubtitle>Selected Works</EnSubtitle>
+        </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           {featured.map((project, i) => (

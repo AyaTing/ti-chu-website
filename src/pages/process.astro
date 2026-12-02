@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 
 const steps = [
   {
@@ -57,7 +58,8 @@ const steps = [
     <div class="max-w-5xl mx-auto px-4 py-24">
       <!-- 標題 -->
       <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold mb-4">委託流程</h1>
+        <h1 class="text-5xl font-bold mb-2">委託流程</h1>
+        <EnSubtitle class="mb-6">Process</EnSubtitle>
         <p class="text-xl text-gray-600">從初步洽談到完工交屋，我們陪您走過每一步</p>
       </div>
       
@@ -67,7 +69,7 @@ const steps = [
           <div class="relative flex gap-8 items-start group" data-reveal>
             <!-- 編號 -->
             <div class="shrink-0 w-24 h-24 flex items-center justify-center">
-              <span class="text-5xl font-bold text-gray-200 group-hover:text-gray-300 transition-colors">
+              <span class="font-display text-6xl font-medium text-gray-300 group-hover:text-gray-400 transition-colors">
                 {step.number}
               </span>
             </div>

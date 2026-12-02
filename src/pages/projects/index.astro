@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
 
 const projects = await getCollection('projects');
 const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
@@ -14,7 +15,8 @@ const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
   
   <div class="max-w-7xl mx-auto px-4 py-16">
     <div class="mb-16">
-      <h1 class="text-5xl font-bold mb-4">作品集</h1>
+      <h1 class="text-5xl font-bold mb-2">作品集</h1>
+      <EnSubtitle class="mb-6">Portfolio</EnSubtitle>
       <p class="text-gray-600 text-lg">精選室內設計案例</p>
     </div>
     
