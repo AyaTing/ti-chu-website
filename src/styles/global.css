@@ -1,12 +1,13 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /*
  * 全站字型與品牌色：中文用各平台內建字型（不下載中文字型檔），依序蘋方 → 微軟正黑體 → Noto Sans TC。
- * font-display：英文點綴字 Cormorant Garamond（自帶字型檔，Layout.astro 載入），失敗時退回 Georgia。
+ * font-display：英文點綴字 Jost（自帶字型檔，Layout.astro 載入，搭配 uppercase 使用），失敗時退回系統無襯線字。
  */
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-display: "Cormorant Garamond", Georgia, "PingFang TC", "Microsoft JhengHei", serif;
+  --font-display: "Jost", "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   /* 品牌色：灰褐石色（清水模、石材）。用法 bg-brand、text-brand-dark、border-brand-soft、bg-brand-bg */
   --color-brand: #7b7166;
@@ -33,4 +34,9 @@
 /* 作品頁圖片放大 */
 #lightbox::backdrop {
   background: rgb(0 0 0 / 0.9);
+}
+
+/* 放大檢視開啟時，背景頁面不跟著捲動 */
+html:has(#lightbox[open]) {
+  overflow: hidden;
 }

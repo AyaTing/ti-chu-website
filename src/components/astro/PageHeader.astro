@@ -1,0 +1,17 @@
+---
+/** 各頁頂部的標題區：中文大標、英文副標、（選填）一句說明 */
+import EnSubtitle from '@/components/astro/EnSubtitle.astro';
+
+interface Props {
+  title: string;
+  en: string;
+  description?: string;
+}
+const { title, en, description } = Astro.props;
+---
+
+<div class="text-center mb-16">
+  <h1 class="text-5xl font-bold mb-3">{title}</h1>
+  <EnSubtitle class:list={[description && 'mb-6']}>{en}</EnSubtitle>
+  {description && <p class="text-xl text-gray-600">{description}</p>}
+</div>

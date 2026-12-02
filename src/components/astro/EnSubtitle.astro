@@ -1,11 +1,11 @@
 ---
-/** 中文標題下方的英文副標（Cormorant Garamond） */
+/** 中文標題下方的英文副標（Jost 全大寫） */
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 ---
 
-<p class:list={['font-display font-medium text-lg md:text-xl tracking-[0.3em] text-brand', className]}>
+<p class:list={['font-display uppercase text-sm md:text-base tracking-[0.3em] text-brand', className]}>
   <slot />
 </p>

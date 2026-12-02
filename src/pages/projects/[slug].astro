@@ -21,6 +21,8 @@ export async function getStaticPaths() {
 const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
 const extraImages = project.data.images ?? [];
+// 有主圖時它是第 1 張，附圖從第 2 張開始編號
+const imageOffset = project.data.heroImage ? 2 : 1;
 ---
 
 <Layout
@@ -69,7 +71,7 @@ const extraImages = project.data.images ?? [];
               data-lightbox-src={img}
               data-reveal
               style={`--reveal-delay: ${(i % 2) * 0.1}s`}
-              aria-label={`放大檢視第 ${i + 2} 張圖`}
+              aria-label={`放大檢視第 ${i + imageOffset} 張圖`}
             >
               <img
                 src={img}
@@ -87,7 +89,7 @@ const extraImages = project.data.images ?? [];
       <nav class="grid grid-cols-2 gap-4 border-t border-gray-200 pt-8" aria-label="其他作品">
         <div>
           {prev && (
-            <a href={`/projects/${prev.id}`} class="group inline-block">
+            <a href={`/projects/${prev.id}/`} class="group inline-block">
               <span class="block text-sm text-gray-400 mb-1">← 上一個作品</span>
               <span class="font-semibold transition-colors group-hover:text-gray-500">{prev.title}</span>
             </a>
@@ -95,7 +97,7 @@ const extraImages = project.data.images ?? [];
         </div>
         <div class="text-right">
           {next && (
-            <a href={`/projects/${next.id}`} class="group inline-block">
+            <a href={`/projects/${next.id}/`} class="group inline-block">
               <span class="block text-sm text-gray-400 mb-1">下一個作品 →</span>
               <span class="font-semibold transition-colors group-hover:text-gray-500">{next.title}</span>
             </a>
@@ -104,7 +106,7 @@ const extraImages = project.data.images ?? [];
       </nav>
       <div class="text-center mt-10">
         <a
-          href="/projects"
+          href="/projects/"
           class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-brand-dark hover:border-brand-dark"
         >
           返回作品集

@@ -4,7 +4,15 @@
  */
 let observer: IntersectionObserver | null = null;
 
+declare global {
+  interface Window {
+    __revealStarted?: boolean;
+  }
+}
+
 export function initReveal() {
+  // 告訴 Layout 的保險機制：主程式已啟動，不用強制顯示
+  window.__revealStarted = true;
   observer?.disconnect();
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   if (!('IntersectionObserver' in window)) {

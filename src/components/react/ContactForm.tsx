@@ -39,6 +39,66 @@ const TIMES = ['隨時皆可', '上午 9:00–12:00', '中午 12:00–13:00', '�
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
+type FormKey = 'address' | 'size' | 'type' | 'budget' | 'name' | 'phone' | 'lineId' | 'email' | 'time';
+
+const INPUT_CLASS =
+  'w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors';
+
+/** 文字輸入欄：label 透過 id 綁定 input，報讀軟體才念得出欄位名稱 */
+function Field(props: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  type?: 'text' | 'tel' | 'email';
+  required?: boolean;
+  placeholder?: string;
+}) {
+  const { id, label, value, onChange, type = 'text', required, placeholder } = props;
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-gray-700 mb-1">
+        {label} {required && <span className="text-gray-500">*</span>}
+      </label>
+      <input
+        id={id}
+        type={type}
+        maxLength={MAX_FIELD_LENGTH}
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className={INPUT_CLASS}
+      />
+    </div>
+  );
+}
+
+/** 單選膠囊按鈕組：aria-pressed 告訴報讀軟體目前選了哪一個 */
+function PillGroup(props: { id: string; label: string; options: string[]; value: string; onChange: (value: string) => void }) {
+  const { id, label, options, value, onChange } = props;
+  return (
+    <div role="group" aria-labelledby={id}>
+      <p id={id} className="block text-sm font-medium text-gray-700 mb-2">{label}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={value === option}
+            onClick={() => onChange(option)}
+            className={`px-4 py-2 rounded-full border text-sm transition-colors ${
+              value === option ? 'bg-brand text-white border-brand' : 'border-gray-200 text-gray-600 hover:border-gray-400'
+            }`}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function ContactForm() {
   const [form, setForm] = useState({
     address: '', size: '', type: '', budget: '', name: '', phone: '', lineId: '', email: '', time: '',
@@ -79,7 +139,7 @@ export default function ContactForm() {
     if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
   };
 
-  const set = (key: string, value: string) => setForm(prev => ({ ...prev, [key]: value }));
+  const set = (key: FormKey) => (value: string) => setForm((prev) => ({ ...prev, [key]: value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,148 +191,15 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       <p className="text-lg font-semibold text-gray-800">填寫聯絡資訊</p>
 
-      {/* 房屋所在地 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">房屋所在地／建案名稱</label>
-        <input
-          type="text"
-          maxLength={MAX_FIELD_LENGTH}
-          value={form.address}
-          onChange={e => set('address', e.target.value)}
-          placeholder="例：台北市大安區 / 某建案"
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* 空間坪數 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">空間坪數</label>
-        <div className="flex flex-wrap gap-2">
-          {SIZES.map(s => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => set('size', s)}
-              className={`px-4 py-2 rounded-full border text-sm transition-colors ${
-                form.size === s
-                  ? 'bg-brand text-white border-brand'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-400'
-              }`}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 空間性質 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">空間性質</label>
-        <div className="flex flex-wrap gap-2">
-          {TYPES.map(t => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => set('type', t)}
-              className={`px-4 py-2 rounded-full border text-sm transition-colors ${
-                form.type === t
-                  ? 'bg-brand text-white border-brand'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-400'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* 房屋預算 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">房屋預算</label>
-        <input
-          type="text"
-          maxLength={MAX_FIELD_LENGTH}
-          value={form.budget}
-          onChange={e => set('budget', e.target.value)}
-          placeholder="例：150萬"
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* 姓名 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          您的姓名 <span className="text-gray-400">*</span>
-        </label>
-        <input
-          type="text"
-          maxLength={MAX_FIELD_LENGTH}
-          required
-          value={form.name}
-          onChange={e => set('name', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* 連絡電話 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          連絡電話 <span className="text-gray-400">*</span>
-        </label>
-        <input
-          type="tel"
-          maxLength={MAX_FIELD_LENGTH}
-          required
-          value={form.phone}
-          onChange={e => set('phone', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* Line ID */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Line ID</label>
-        <input
-          type="text"
-          maxLength={MAX_FIELD_LENGTH}
-          value={form.lineId}
-          onChange={e => set('lineId', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* Email */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input
-          type="email"
-          maxLength={MAX_FIELD_LENGTH}
-          value={form.email}
-          onChange={e => set('email', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
-        />
-      </div>
-
-      {/* 方便聯繫時間 */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">方便聯繫時間</label>
-        <div className="flex flex-wrap gap-2">
-          {TIMES.map(t => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => set('time', t)}
-              className={`px-4 py-2 rounded-full border text-sm transition-colors ${
-                form.time === t
-                  ? 'bg-brand text-white border-brand'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-400'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
+      <Field id="cf-address" label="房屋所在地／建案名稱" value={form.address} onChange={set('address')} placeholder="例：台北市大安區 / 某建案" />
+      <PillGroup id="cf-size" label="空間坪數" options={SIZES} value={form.size} onChange={set('size')} />
+      <PillGroup id="cf-type" label="空間性質" options={TYPES} value={form.type} onChange={set('type')} />
+      <Field id="cf-budget" label="房屋預算" value={form.budget} onChange={set('budget')} placeholder="例：150萬" />
+      <Field id="cf-name" label="您的姓名" value={form.name} onChange={set('name')} required />
+      <Field id="cf-phone" label="連絡電話" type="tel" value={form.phone} onChange={set('phone')} required />
+      <Field id="cf-line" label="Line ID" value={form.lineId} onChange={set('lineId')} />
+      <Field id="cf-email" label="Email" type="email" value={form.email} onChange={set('email')} />
+      <PillGroup id="cf-time" label="方便聯繫時間" options={TIMES} value={form.time} onChange={set('time')} />
 
       <div ref={widgetEl} />
       {turnstileFailed && (
@@ -280,7 +207,7 @@ export default function ContactForm() {
       )}
 
       {status === 'error' && (
-        <p className="text-sm text-red-600">{errorMsg}</p>
+        <p className="text-sm text-red-600" role="alert">{errorMsg}</p>
       )}
 
       <button

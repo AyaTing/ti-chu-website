@@ -2,7 +2,17 @@
  * 公司聯絡資訊：聯絡頁與頁尾共用，改這裡就會同時更新。
  * 空字串代表還沒有資料：聯絡頁顯示「—」，頁尾不顯示該欄。
  */
-export const company = {
+interface Company {
+  name: string;
+  nameEn: string;
+  address: string;
+  phone: string;
+  lineId: string;
+  email: string;
+  hours: string;
+}
+
+export const company: Company = {
   name: '帝筑室內設計',
   nameEn: 'Ti Chu Interior Design',
   address: '',
@@ -10,4 +20,19 @@ export const company = {
   lineId: '',
   email: '',
   hours: '',
-} as const;
+};
+
+export interface ContactItem {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+/** 依固定順序列出聯絡方式；電話、Email 附可點擊連結 */
+export const contactItems: ContactItem[] = [
+  { label: '公司地址', value: company.address },
+  { label: '電話', value: company.phone, href: company.phone ? `tel:${company.phone.replace(/[^\d+]/g, '')}` : undefined },
+  { label: 'Line ID', value: company.lineId },
+  { label: 'Email', value: company.email, href: company.email ? `mailto:${company.email}` : undefined },
+  { label: '營業時間', value: company.hours },
+];

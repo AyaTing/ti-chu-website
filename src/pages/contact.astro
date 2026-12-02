@@ -2,8 +2,8 @@
 export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
-import { company } from '@/config/site';
-import EnSubtitle from '@/components/astro/EnSubtitle.astro';
+import { company, contactItems } from '@/config/site';
+import PageHeader from '@/components/astro/PageHeader.astro';
 import ContactForm from '@/components/react/ContactForm';
 ---
 
@@ -11,12 +11,7 @@ import ContactForm from '@/components/react/ContactForm';
   <div class="min-h-screen bg-linear-to-b from-white to-gray-50">
     <div class="max-w-5xl mx-auto px-4 py-24">
 
-      <!-- 標題 -->
-      <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold mb-2">聯絡我們</h1>
-        <EnSubtitle class="mb-6">Contact</EnSubtitle>
-        <p class="text-xl text-gray-600">歡迎與我們討論您的空間設計需求</p>
-      </div>
+      <PageHeader title="聯絡我們" en="Contact" description="歡迎與我們討論您的空間設計需求" />
 
       <!-- 左右兩欄 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
@@ -27,36 +22,24 @@ import ContactForm from '@/components/react/ContactForm';
           <div class="aspect-4/3 rounded-lg bg-brand-bg flex flex-col items-center justify-center gap-5">
             <img src="/images/logo-icon.png" alt="" width="112" height="113" class="w-24 md:w-28 h-auto opacity-90" />
             <div class="text-center">
-              <p class="text-xl font-semibold tracking-[0.2em] text-brand-dark">帝筑室內設計</p>
-              <p class="font-display font-medium text-base tracking-[0.25em] text-brand mt-1">Ti Chu Interior Design</p>
+              <p class="text-xl font-semibold tracking-[0.2em] text-brand-dark">{company.name}</p>
+              <p class="font-display uppercase text-xs tracking-[0.3em] text-brand mt-2">{company.nameEn}</p>
             </div>
           </div>
-          <div class="bg-white p-8 rounded-lg shadow-sm space-y-5">
+          <dl class="bg-white p-8 rounded-lg shadow-sm space-y-5">
             <div>
-              <p class="text-sm text-gray-400 mb-1">公司名稱</p>
-              <p class="font-semibold">{company.name}</p>
+              <dt class="text-sm text-gray-500 mb-1">公司名稱</dt>
+              <dd class="font-semibold">{company.name}</dd>
             </div>
-            <div>
-              <p class="text-sm text-gray-400 mb-1">公司地址</p>
-              <p class="text-gray-600">{company.address || '—'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400 mb-1">電話</p>
-              <span class="text-gray-600">{company.phone || '—'}</span>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400 mb-1">Line ID</p>
-              <p class="text-gray-600">{company.lineId || '—'}</p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400 mb-1">Email</p>
-              <span class="text-gray-600">{company.email || '—'}</span>
-            </div>
-            <div>
-              <p class="text-sm text-gray-400 mb-1">營業時間</p>
-              <p class="text-gray-600">{company.hours || '—'}</p>
-            </div>
-          </div>
+            {contactItems.map((c) => (
+              <div>
+                <dt class="text-sm text-gray-500 mb-1">{c.label}</dt>
+                <dd class="text-gray-700">
+                  {c.href ? <a href={c.href} class="transition-colors hover:text-brand-dark">{c.value}</a> : c.value || '—'}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <!-- 右：詢問表單 -->

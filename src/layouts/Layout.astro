@@ -1,5 +1,5 @@
 ---
-import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/jost/latin-400.css';
 import '@/styles/global.css';
 import Navigation from '@/components/astro/Navigation.astro';
 import Footer from '@/components/astro/Footer.astro';
@@ -10,12 +10,15 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** 不讓搜尋引擎收錄（例如 404 頁）；同時不輸出 canonical */
+  noindex?: boolean;
 }
 
 const {
   title = '帝筑室內設計｜Ti Chu Interior Design',
   description = '帝筑室內設計｜住宅與商業空間的室內設計、規劃與施工整合服務。',
   image,
+  noindex = false,
 } = Astro.props;
 
 const showFloatingCta = !Astro.url.pathname.startsWith('/contact');
@@ -34,7 +37,7 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="帝筑室內設計 Ti Chu Interior Design" />
@@ -44,13 +47,16 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={imageURL} />
     <meta name="twitter:card" content="summary_large_image" />
-    <slot name="head" />
 
     <ClientRouter />
     <script is:inline>
-      // 有 JS 才先隱藏待進場的元素（見 global.css）；換頁時 <html> 屬性會被替換，所以換頁後再加一次
+      // 有 JS 才先隱藏待進場的元素（見 global.css），避免首屏閃爍；換頁時 <html> 屬性會被替換，所以換頁後再加一次。
+      // 保險：若 3 秒內主程式（src/scripts/reveal.ts）沒有啟動，就移除這個 class，內容直接顯示。
       document.documentElement.classList.add('reveal-ready');
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('reveal-ready'));
+      setTimeout(() => {
+        if (!window.__revealStarted) document.documentElement.classList.remove('reveal-ready');
+      }, 3000);
     </script>
   </head>
   <body class="min-h-screen bg-white flex flex-col">

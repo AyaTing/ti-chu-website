@@ -13,6 +13,7 @@ export function initMobileMenu() {
 
   // 更新 UI 狀態
   const updateUI = () => {
+    button.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
       menu.classList.remove("hidden");
       hamburgerIcon.classList.add("hidden");

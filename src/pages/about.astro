@@ -2,17 +2,14 @@
 export const prerender = true;
 
 import Layout from '@/layouts/Layout.astro';
-import EnSubtitle from '@/components/astro/EnSubtitle.astro';
+import PageHeader from '@/components/astro/PageHeader.astro';
 ---
 
 <Layout title="帝筑｜關於帝筑">
   <div class="min-h-screen bg-linear-to-b from-white to-gray-50">
     <div class="max-w-4xl mx-auto px-4 py-24">
       <!-- 標題 -->
-      <div class="text-center mb-16">
-        <h1 class="text-5xl font-bold mb-2">關於帝筑</h1>
-        <EnSubtitle>About Us</EnSubtitle>
-      </div>
+      <PageHeader title="關於帝筑" en="About Us" />
       
       <!-- 簡介 -->
       <div class="prose lg:prose-xl mb-16">
@@ -50,7 +47,7 @@ import EnSubtitle from '@/components/astro/EnSubtitle.astro';
             '施工監造管理',
           ].map(item => (
             <li class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-gray-400 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-6 h-6 text-brand mt-1 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
               </svg>
               <span class="text-lg">{item}</span>

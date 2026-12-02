@@ -7,9 +7,11 @@ export const isNavItemActive = (
   item: NavItem,
   currentPath: string,
 ): boolean => {
-  // 正式網站的網址結尾有斜線（/about/），比對前先去掉
-  const path = currentPath.length > 1 ? currentPath.replace(/\/+$/, "") : currentPath;
-  return item.exact ? path === item.href : path.startsWith(item.href);
+  // 網址與連結都可能帶或不帶結尾斜線（/about、/about/），比對前統一去掉
+  const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+  const path = strip(currentPath);
+  const href = strip(item.href);
+  return item.exact ? path === href : path === href || path.startsWith(`${href}/`);
 };
 
 /**

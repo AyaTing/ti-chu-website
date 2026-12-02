@@ -1,0 +1,41 @@
+---
+/** 作品卡片：首頁精選與作品集頁共用 */
+import type { CollectionEntry } from 'astro:content';
+import ImagePlaceholder from '@/components/astro/ImagePlaceholder.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** 卡片標題用 h2（作品集頁）或 h3（首頁區塊內） */
+  headingLevel?: 'h2' | 'h3';
+  /** 第一排的圖不延遲載入 */
+  eager?: boolean;
+  revealDelay?: number;
+}
+const { project, headingLevel = 'h3', eager = false, revealDelay = 0 } = Astro.props;
+const Heading = headingLevel;
+---
+
+<a
+  href={`/projects/${project.id}/`}
+  class="group block"
+  data-reveal
+  style={`--reveal-delay: ${revealDelay}s`}
+>
+  <div class="aspect-4/3 overflow-hidden mb-4 rounded-lg bg-brand-bg shadow-md transition-all duration-500 group-hover:shadow-2xl group-hover:-translate-y-2">
+    {project.data.heroImage ? (
+      <img
+        src={project.data.heroImage}
+        alt={project.data.title}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      />
+    ) : <ImagePlaceholder />}
+  </div>
+  <div class="space-y-1">
+    <p class="text-sm text-gray-500 font-medium tracking-wide">{project.data.category}</p>
+    <Heading class="text-xl font-semibold transition-colors group-hover:text-gray-600">
+      {project.data.title}
+    </Heading>
+  </div>
+</a>

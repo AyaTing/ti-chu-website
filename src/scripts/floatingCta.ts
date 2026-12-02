@@ -12,6 +12,7 @@ function update() {
   el.classList.toggle('opacity-0', !show);
   el.classList.toggle('translate-y-4', !show);
   el.classList.toggle('pointer-events-none', !show);
+  el.classList.toggle('invisible', !show);
 }
 
 export function initFloatingCta() {
