@@ -13,6 +13,9 @@ declare global {
   }
 }
 
+// Must match MAX_FIELD_LENGTH in src/pages/api/contact.ts.
+const MAX_FIELD_LENGTH = 200;
+
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 function loadTurnstile(): Promise<TurnstileApi> {
@@ -133,6 +136,7 @@ export default function ContactForm() {
         <label className="block text-sm font-medium text-gray-700 mb-1">房屋所在地／建案名稱</label>
         <input
           type="text"
+          maxLength={MAX_FIELD_LENGTH}
           value={form.address}
           onChange={e => set('address', e.target.value)}
           placeholder="例：台北市大安區 / 某建案"
@@ -187,6 +191,7 @@ export default function ContactForm() {
         <label className="block text-sm font-medium text-gray-700 mb-1">房屋預算</label>
         <input
           type="text"
+          maxLength={MAX_FIELD_LENGTH}
           value={form.budget}
           onChange={e => set('budget', e.target.value)}
           placeholder="例：150萬"
@@ -201,6 +206,7 @@ export default function ContactForm() {
         </label>
         <input
           type="text"
+          maxLength={MAX_FIELD_LENGTH}
           required
           value={form.name}
           onChange={e => set('name', e.target.value)}
@@ -215,6 +221,7 @@ export default function ContactForm() {
         </label>
         <input
           type="tel"
+          maxLength={MAX_FIELD_LENGTH}
           required
           value={form.phone}
           onChange={e => set('phone', e.target.value)}
@@ -227,6 +234,7 @@ export default function ContactForm() {
         <label className="block text-sm font-medium text-gray-700 mb-1">Line ID</label>
         <input
           type="text"
+          maxLength={MAX_FIELD_LENGTH}
           value={form.lineId}
           onChange={e => set('lineId', e.target.value)}
           className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
@@ -238,6 +246,7 @@ export default function ContactForm() {
         <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
         <input
           type="email"
+          maxLength={MAX_FIELD_LENGTH}
           value={form.email}
           onChange={e => set('email', e.target.value)}
           className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"

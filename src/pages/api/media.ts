@@ -99,7 +99,7 @@ export const ALL: APIRoute = async ({ request, locals }) => {
   if (request.method === 'GET') {
     const directory = sanitizeDirectory(url.searchParams.get('directory') ?? '');
     if (directory === null) {
-      return new Response(JSON.stringify({ error: 'Invalid directory' }), {
+      return new Response(JSON.stringify({ error: '資料夾名稱只能使用英文、數字、- 和 _' }), {
         status: 400,
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
@@ -135,7 +135,7 @@ export const ALL: APIRoute = async ({ request, locals }) => {
     const bytes = file instanceof File ? new Uint8Array(await file.arrayBuffer()) : null;
     const detected = bytes ? detectImageType(bytes) : null;
     if (!file || !bytes || !detected) {
-      return new Response(JSON.stringify({ error: 'Invalid file' }), {
+      return new Response(JSON.stringify({ error: '只接受 JPG、PNG、GIF、WebP、AVIF 格式的圖片' }), {
         status: 400,
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
@@ -143,7 +143,7 @@ export const ALL: APIRoute = async ({ request, locals }) => {
 
     const dir = sanitizeDirectory(directory);
     if (dir === null) {
-      return new Response(JSON.stringify({ error: 'Invalid directory' }), {
+      return new Response(JSON.stringify({ error: '資料夾名稱只能使用英文、數字、- 和 _' }), {
         status: 400,
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
