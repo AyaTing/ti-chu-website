@@ -68,7 +68,7 @@ const featured = projects
   <!-- 委託流程 -->
   <section class="py-24 bg-white">
     <div class="max-w-5xl mx-auto px-4">
-      <h2 class="text-4xl font-bold text-center mb-16">委託流程</h2>
+      <h2 data-reveal class="text-4xl font-bold text-center mb-16">委託流程</h2>
       
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         {[
@@ -79,7 +79,8 @@ const featured = projects
         ].map((item, i) => (
           <div 
             class="text-center space-y-4 group"
-            style={`animation-delay: ${i * 0.15}s`}
+            data-reveal
+            style={`--reveal-delay: ${i * 0.15}s`}
           >
             <div class="
               text-5xl 
@@ -103,14 +104,15 @@ const featured = projects
   {featured.length > 0 && (
     <section class="py-24 bg-linear-to-b from-white to-gray-50">
       <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-center mb-16">精選作品</h2>
+        <h2 data-reveal class="text-4xl font-bold text-center mb-16">精選作品</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           {featured.map((project, i) => (
             <a 
               href={`/projects/${project.id}`}
               class="group block"
-              style={`animation-delay: ${i * 0.1}s`}
+              data-reveal
+              style={`--reveal-delay: ${i * 0.1}s`}
             >
               <div class="
                 aspect-4/3 
@@ -126,6 +128,8 @@ const featured = projects
                 <img 
                   src={project.data.heroImage} 
                   alt={project.data.title}
+                  loading="lazy"
+                  decoding="async"
                   class="
                     w-full 
                     h-full 
@@ -182,8 +186,5 @@ const featured = projects
   .animate-fade-in-delay-2 {
     animation: fade-in 1s ease-out 0.8s backwards;
   }
-  
-  section > div > div > div {
-    animation: fade-in 0.8s ease-out backwards;
-  }
+
 </style>

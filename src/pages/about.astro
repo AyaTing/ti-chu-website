@@ -25,8 +25,8 @@ import Layout from '@/layouts/Layout.astro';
             { title: '以人為本', desc: '深入了解使用者需求，打造最適合的生活空間' },
             { title: '永續設計', desc: '選用環保材料，創造經得起時間考驗的設計' },
             { title: '細節至上', desc: '從規劃到施工，每個環節都精準把關' },
-          ].map(item => (
-            <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+          ].map((item, i) => (
+            <div class="p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow" data-reveal style={`--reveal-delay: ${i * 0.1}s`}>
               <h3 class="text-xl font-semibold mb-3">{item.title}</h3>
               <p class="text-gray-600">{item.desc}</p>
             </div>
@@ -35,7 +35,7 @@ import Layout from '@/layouts/Layout.astro';
       </section>
       
       <!-- 服務項目 -->
-      <section>
+      <section data-reveal>
         <h2 class="text-3xl font-bold mb-8">服務項目</h2>
         <ul class="space-y-4">
           {[

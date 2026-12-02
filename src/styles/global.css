@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* 捲動進場動畫（src/scripts/reveal.ts）。延遲用 style="--reveal-delay: 0.1s" 錯開 */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease-out var(--reveal-delay, 0s),
+      transform 0.7s ease-out var(--reveal-delay, 0s);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 作品頁圖片放大 */
+#lightbox::backdrop {
+  background: rgb(0 0 0 / 0.9);
+}

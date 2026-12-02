@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import Navigation from '@/components/astro/Navigation.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -38,9 +39,29 @@ const imageURL = image ? new URL(image, Astro.site).href : undefined;
     <meta property="og:url" content={canonicalURL} />
     {imageURL && <meta property="og:image" content={imageURL} />}
     <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+
+    <ClientRouter />
+    <script is:inline>
+      // 有 JS 才先隱藏待進場的元素（見 global.css）；換頁時 <html> 屬性會被替換，所以換頁後再加一次
+      document.documentElement.classList.add('reveal-ready');
+      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('reveal-ready'));
+    </script>
   </head>
   <body class="min-h-screen bg-white">
     <Navigation />
     <slot />
   </body>
 </html>
+
+<script>
+  import { initMobileMenu } from '@/scripts/mobileMenu';
+  import { initReveal } from '@/scripts/reveal';
+  import { initLightbox } from '@/scripts/lightbox';
+
+  // astro:page-load 在第一次載入與每次換頁後都會觸發
+  document.addEventListener('astro:page-load', () => {
+    initMobileMenu();
+    initReveal();
+    initLightbox();
+  });
+</script>

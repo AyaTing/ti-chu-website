@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+const extraImages = project.data.images ?? [];
 ---
 
 <Layout
@@ -23,13 +24,20 @@ const { Content } = await render(project);
 >
   <article>
     <!-- Hero Image -->
-    <div class="w-full h-[60vh]">
-      <img 
-        src={project.data.heroImage} 
+    <button
+      type="button"
+      class="block w-full h-[60vh] cursor-zoom-in"
+      data-lightbox-index="0"
+      data-lightbox-src={project.data.heroImage}
+      aria-label="放大檢視主圖"
+    >
+      <img
+        src={project.data.heroImage}
         alt={project.data.title}
+        fetchpriority="high"
         class="w-full h-full object-cover"
       />
-    </div>
+    </button>
     
     <!-- Content -->
     <div class="max-w-4xl mx-auto px-4 py-12">
@@ -41,14 +49,26 @@ const { Content } = await render(project);
       </div>
       
       <!-- Additional Images -->
-      {project.data.images && project.data.images.length > 0 && (
+      {extraImages.length > 0 && (
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-          {project.data.images.map(img => (
-            <img 
-              src={img} 
-              alt={project.data.title}
-              class="w-full aspect-4/3 object-cover"
-            />
+          {extraImages.map((img, i) => (
+            <button
+              type="button"
+              class="block overflow-hidden cursor-zoom-in group"
+              data-lightbox-index={i + 1}
+              data-lightbox-src={img}
+              data-reveal
+              style={`--reveal-delay: ${(i % 2) * 0.1}s`}
+              aria-label={`放大檢視第 ${i + 2} 張圖`}
+            >
+              <img
+                src={img}
+                alt={project.data.title}
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </button>
           ))}
         </div>
       )}
@@ -62,4 +82,34 @@ const { Content } = await render(project);
       </a>
     </div>
   </article>
+
+  <!-- 圖片放大（src/scripts/lightbox.ts） -->
+  <dialog
+    id="lightbox"
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
+    aria-label="圖片放大檢視"
+  >
+    <div class="relative flex h-full w-full items-center justify-center p-4 md:p-12" data-lightbox-stage>
+      <img data-lightbox-img alt="" class="max-h-full max-w-full object-contain select-none bg-white" />
+      <button
+        type="button"
+        data-lightbox-close
+        class="absolute top-4 right-4 p-2 text-3xl leading-none opacity-80 hover:opacity-100"
+        aria-label="關閉"
+      >✕</button>
+      <button
+        type="button"
+        data-lightbox-prev
+        class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 text-4xl opacity-70 hover:opacity-100"
+        aria-label="上一張"
+      >‹</button>
+      <button
+        type="button"
+        data-lightbox-next
+        class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 text-4xl opacity-70 hover:opacity-100"
+        aria-label="下一張"
+      >›</button>
+      <p data-lightbox-counter class="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm opacity-80"></p>
+    </div>
+  </dialog>
 </Layout>

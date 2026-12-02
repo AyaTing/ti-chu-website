@@ -23,7 +23,8 @@ const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
         <a 
           href={`/projects/${project.id}`}
           class="group block"
-          style={`animation-delay: ${index * 0.1}s`}
+          data-reveal
+          style={`--reveal-delay: ${(index % 3) * 0.1}s`}
         >
           <div class="
             aspect-4/3 
@@ -40,6 +41,8 @@ const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
             <img 
               src={project.data.heroImage} 
               alt={project.data.title}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              decoding="async"
               class="
                 w-full 
                 h-full 
