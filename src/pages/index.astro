@@ -17,14 +17,14 @@ const featured = projects
   <!-- Hero Section -->
   <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
     <!-- 動態背景 -->
-    <div class="absolute inset-0 -z-10 bg-linear-to-br from-stone-100 via-white to-stone-50"></div>
+    <div class="absolute inset-0 -z-10 bg-linear-to-br from-brand-bg via-white to-brand-bg/60"></div>
     
     <div class="text-center px-4 space-y-8">
       <div class="space-y-4 animate-fade-in">
         <h1 class="text-5xl md:text-7xl font-bold tracking-widest">
           帝筑室內設計
         </h1>
-        <p class="font-display font-medium text-lg md:text-2xl tracking-[0.25em] text-gray-500">
+        <p class="font-display font-medium text-lg md:text-2xl tracking-[0.25em] text-brand">
           Ti Chu Interior Design
         </p>
       </div>
@@ -43,12 +43,12 @@ const featured = projects
           class="
             inline-block
             px-8 py-4
-            bg-black 
+            bg-brand 
             text-white
             rounded-full
             transition-all
             duration-300
-            hover:bg-gray-800
+            hover:bg-brand-dark
             hover:scale-105
             hover:shadow-xl
           "
@@ -91,10 +91,10 @@ const featured = projects
               text-6xl
               font-display
               font-medium
-              text-gray-300
+              text-brand-soft
               transition-colors
               duration-300
-              group-hover:text-gray-400
+              group-hover:text-brand
             ">
               {item.step}
             </div>
@@ -108,7 +108,7 @@ const featured = projects
       <div class="text-center mt-12">
         <a
           href="/process"
-          class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-black hover:border-black"
+          class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-brand-dark hover:border-brand-dark"
         >
           查看完整流程 →
         </a>
@@ -174,11 +174,11 @@ const featured = projects
             class="
               inline-block
               px-6 py-3
-              border-2 border-black
+              border-2 border-brand
               rounded-full
               transition-all
               duration-300
-              hover:bg-black
+              hover:bg-brand
               hover:text-white
             "
           >

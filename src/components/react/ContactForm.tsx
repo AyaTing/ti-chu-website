@@ -116,7 +116,7 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-black flex items-center justify-center">
+        <div className="w-16 h-16 rounded-full bg-brand flex items-center justify-center">
           <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
@@ -140,7 +140,7 @@ export default function ContactForm() {
           value={form.address}
           onChange={e => set('address', e.target.value)}
           placeholder="例：台北市大安區 / 某建案"
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -155,7 +155,7 @@ export default function ContactForm() {
               onClick={() => set('size', s)}
               className={`px-4 py-2 rounded-full border text-sm transition-colors ${
                 form.size === s
-                  ? 'bg-black text-white border-black'
+                  ? 'bg-brand text-white border-brand'
                   : 'border-gray-200 text-gray-600 hover:border-gray-400'
               }`}
             >
@@ -176,7 +176,7 @@ export default function ContactForm() {
               onClick={() => set('type', t)}
               className={`px-4 py-2 rounded-full border text-sm transition-colors ${
                 form.type === t
-                  ? 'bg-black text-white border-black'
+                  ? 'bg-brand text-white border-brand'
                   : 'border-gray-200 text-gray-600 hover:border-gray-400'
               }`}
             >
@@ -195,7 +195,7 @@ export default function ContactForm() {
           value={form.budget}
           onChange={e => set('budget', e.target.value)}
           placeholder="例：150萬"
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -210,7 +210,7 @@ export default function ContactForm() {
           required
           value={form.name}
           onChange={e => set('name', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -225,7 +225,7 @@ export default function ContactForm() {
           required
           value={form.phone}
           onChange={e => set('phone', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -237,7 +237,7 @@ export default function ContactForm() {
           maxLength={MAX_FIELD_LENGTH}
           value={form.lineId}
           onChange={e => set('lineId', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -249,7 +249,7 @@ export default function ContactForm() {
           maxLength={MAX_FIELD_LENGTH}
           value={form.email}
           onChange={e => set('email', e.target.value)}
-          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-gray-800 transition-colors"
+          className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:border-brand transition-colors"
         />
       </div>
 
@@ -264,7 +264,7 @@ export default function ContactForm() {
               onClick={() => set('time', t)}
               className={`px-4 py-2 rounded-full border text-sm transition-colors ${
                 form.time === t
-                  ? 'bg-black text-white border-black'
+                  ? 'bg-brand text-white border-brand'
                   : 'border-gray-200 text-gray-600 hover:border-gray-400'
               }`}
             >
@@ -286,7 +286,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading' || !turnstileToken}
-        className="w-full px-8 py-4 bg-black text-white rounded-full hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full px-8 py-4 bg-brand text-white rounded-full hover:bg-brand-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === 'loading' ? '傳送中…' : '送出詢問'}
       </button>
