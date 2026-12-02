@@ -76,10 +76,11 @@ const featured = projects
       
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         {[
-          { step: '01', title: '初步諮詢', desc: '了解需求與預算' },
-          { step: '02', title: '現場勘查', desc: '測量與空間評估' },
-          { step: '03', title: '設計提案', desc: '3D 圖與平面配置' },
-          { step: '04', title: '施工監造', desc: '品質把關與完工' },
+          // 對應委託流程頁的 9 個詳細步驟
+          { step: '01', title: '接洽丈量', desc: '了解需求與預算、現場丈量', range: '步驟 1–2' },
+          { step: '02', title: '設計規劃', desc: '平面配置、設計簽約、圖面細修', range: '步驟 3–5' },
+          { step: '03', title: '報價簽約', desc: '工程報價、簽訂工程合約', range: '步驟 6–7' },
+          { step: '04', title: '施工交屋', desc: '安排工班施工、驗收交屋', range: '步驟 8–9' },
         ].map((item, i) => (
           <div 
             class="text-center space-y-4 group"
@@ -99,8 +100,18 @@ const featured = projects
             </div>
             <h3 class="text-xl font-semibold">{item.title}</h3>
             <p class="text-gray-600">{item.desc}</p>
+            <p class="text-xs tracking-wider text-gray-400">{item.range}</p>
           </div>
         ))}
+      </div>
+
+      <div class="text-center mt-12">
+        <a
+          href="/process"
+          class="inline-block text-gray-600 border-b border-gray-300 pb-1 transition-colors hover:text-black hover:border-black"
+        >
+          查看完整流程 →
+        </a>
       </div>
     </div>
   </section>
