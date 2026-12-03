@@ -18,7 +18,7 @@ export const company: Company = {
   address: '',
   phone: '',
   lineId: '',
-  email: 'tichuint@gmail.com',
+  email: 'service@tichuint.com',
   hours: '08:00 – 20:00',
 };
 
