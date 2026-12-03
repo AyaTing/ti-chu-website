@@ -11,7 +11,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://ti-chu-website.pages.dev",
+  site: "https://tichuint.com",
   output: "server",
   adapter: cloudflare({
     platformProxy: {
