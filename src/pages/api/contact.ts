@@ -113,10 +113,14 @@ export const POST: APIRoute = async ({ request }) => {
     </table>
   `;
 
+  // 客人有填 Email 時設為回覆對象，業主在信箱直接按「回覆」就會回給客人
+  const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : undefined;
+
   const { error } = await resend.emails.send({
-    // 測試模式用 onboarding@resend.dev，買網域後改成 contact@your-domain.com
-    from: 'onboarding@resend.dev',
+    // 寄件網域 tichuint.com 已在 Resend 驗證
+    from: '帝筑室內設計網站 <contact@tichuint.com>',
     to: toEmail,
+    replyTo,
     subject: `【帝筑】新詢問：${name.replace(/[\r\n]/g, ' ')}`,
     html,
   });
