@@ -4,6 +4,8 @@
  */
 interface Company {
   name: string;
+  /** 公司登記名稱（頁尾版權列使用） */
+  legalName: string;
   nameEn: string;
   address: string;
   phone: string;
@@ -14,6 +16,7 @@ interface Company {
 
 export const company: Company = {
   name: '帝筑室內設計',
+  legalName: '帝筑室內裝修有限公司',
   nameEn: 'Ti Chu Interior Design',
   address: '',
   phone: '',
