@@ -5,11 +5,14 @@ import Navigation from '@/components/astro/Navigation.astro';
 import Footer from '@/components/astro/Footer.astro';
 import FloatingCta from '@/components/astro/FloatingCta.astro';
 import { ClientRouter } from 'astro:transitions';
+import { company } from '@/config/site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** 分享預覽圖的文字說明；沒給時用品牌名 */
+  imageAlt?: string;
   /** 不讓搜尋引擎收錄（例如 404 頁）；同時不輸出 canonical */
   noindex?: boolean;
 }
@@ -18,6 +21,7 @@ const {
   title = '帝筑室內設計｜Ti Chu Interior Design',
   description = '帝筑室內設計｜住宅與商業空間的室內設計、規劃與施工整合服務。',
   image,
+  imageAlt,
   noindex = false,
 } = Astro.props;
 
@@ -25,6 +29,35 @@ const showFloatingCta = !Astro.url.pathname.startsWith('/contact');
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // 沒有指定（或作品沒有主圖）時用品牌預設分享圖
 const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
+const imageAltText = (image && imageAlt) || `${company.name} ${company.nameEn}`;
+
+// 給 Google 看的公司與網站資料（JSON-LD）。沒有公開地址，所以用 Organization；地址公開後可改成 LocalBusiness。
+const siteURL = new URL('/', Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteURL}#organization`,
+      name: company.name,
+      alternateName: company.nameEn,
+      legalName: company.legalName,
+      url: siteURL,
+      logo: new URL('/images/logo-icon.png', Astro.site).href,
+      email: company.email,
+      areaServed: { '@type': 'Country', name: '台灣' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteURL}#website`,
+      name: company.name,
+      alternateName: company.nameEn,
+      url: siteURL,
+      inLanguage: 'zh-TW',
+      publisher: { '@id': `${siteURL}#organization` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -46,6 +79,8 @@ const imageURL = new URL(image || '/images/og-default.jpg', Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content={imageAltText} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <ClientRouter />

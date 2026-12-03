@@ -29,6 +29,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
   title={`帝筑｜${project.data.title.trim()}`}
   description={`${project.data.title.trim()}｜${project.data.category}・帝筑室內設計作品`}
   image={project.data.heroImage}
+  imageAlt={`${project.data.title.trim()} 空間照片`}
 >
   <article>
     <!-- Hero：主圖滿版，分類與作品名疊在照片左下（下方深色漸層讓白字清楚）；點照片可放大 -->
@@ -43,7 +44,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
       >
         <img
           src={project.data.heroImage}
-          alt={project.data.title}
+          alt={`${project.data.title.trim()} 空間照片 1`}
           fetchpriority="high"
           class="w-full h-full object-cover"
         />
@@ -108,7 +109,7 @@ const imageOffset = project.data.heroImage ? 2 : 1;
             >
               <img
                 src={img}
-                alt={project.data.title}
+                alt={`${project.data.title.trim()} 空間照片 ${i + imageOffset}`}
                 loading="lazy"
                 decoding="async"
                 class="w-full aspect-4/3 object-cover transition-transform duration-500 group-hover:scale-105"
